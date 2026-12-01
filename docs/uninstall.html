@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Инструкция по установке и удалению лаунчера — ServerCandy</title>
+  <meta name="description" content="Подробная пошаговая инструкция по установке и полному удалению лаунчера ServerCandy (Windows, macOS, Linux)." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://your-domain.example.com/uninstall" />
+
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=20261113" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./img/icon-192.png?v=20261113" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#7c3aed" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ServerCandy" />
+  <meta property="og:url" content="https://your-domain.example.com/uninstall" />
+  <meta property="og:title" content="Инструкция по установке и удалению лаунчера — ServerCandy" />
+  <meta property="og:description" content="Подробная пошаговая инструкция по установке и полному удалению лаунчера ServerCandy (Windows, macOS, Linux)." />
+  <meta property="og:image" content="https://your-domain.example.com/img/og-preview.jpg" />
+  <meta property="og:locale" content="ru_RU" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=20261113" />
+</head>
+<body>
+  <div class="demo-notice-bar" role="status">
+    <span>⚡ Интерактивное демо портала — локальные данные в браузере</span>
+    <a href="./index.html?demo=cabinet" class="demo-notice-pill">Открыть 3D-кабинет</a>
+  </div>
+
+
+  <div class="bg-layer" aria-hidden="true">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+  </div>
+
+  <div class="brand-disclaimer-bar">
+    <span>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Проект ServerCandy не связан с Mojang Synergies AB или Microsoft.</span>
+  </div>
+
+  <div class="page-container">
+
+    <header class="navbar">
+      <div class="brand">
+        <a href="./index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;">
+          <div class="brand-icon">
+            <img src="./img/logo.png?v=20261113" alt="ServerCandy Logo" class="logo-img" />
+          </div>
+          <div>
+            <h1 class="brand-name">ServerCandy</h1>
+            <p class="brand-sub">Выживание &bull; Fabric 1.21.1</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-actions">
+        <a href="./index.html" class="nav-btn">← На главную</a>
+        <a href="./play.html" class="nav-btn nav-btn-highlight">Как начать играть</a>
+        <a href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-discord">Discord</a>
+      </nav>
+    </header>
+
+    <main class="legal-page-wrap">
+      <article class="legal-card card">
+        <header class="legal-header">
+          <div class="legal-badge">Руководство</div>
+          <h1 class="legal-title">Руководство по установке и удалению лаунчера</h1>
+          <p class="legal-updated">Прозрачность программного обеспечения (Google Software Principles Compliance)</p>
+        </header>
+
+        <div class="legal-body">
+          <section>
+            <h2>1. О лаунчере ServerCandy</h2>
+            <p>
+              <strong>ServerCandy Launcher</strong> (файлы <code>ServerCandy.exe</code> для Windows и <code>ServerCandy.jar</code> для macOS/Linux) — это портативное клиентское приложение на базе GravitLauncher с открытым исходным кодом.
+            </p>
+            <p>
+              <strong>Назначение программы:</strong> автоматическая синхронизация актуального набора модификаций сервера ServerCandy Fabric 1.21.1, безопасная авторизация игрока и запуск игрового клиента Minecraft.
+            </p>
+            <p>
+              <strong>Гарантии безопасности:</strong>
+            </p>
+            <ul>
+              <li>Лаунчер является портативным (portable) и не внедряет системных драйверов, фоновых служб или скрытых служб автозагрузки Windows.</li>
+              <li>Не изменяет системные настройки браузера, стартовые страницы или параметры сети.</li>
+              <li>Не содержит рекламы, бандлов сторонних программ или нежелательного ПО.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>2. Системные требования</h2>
+            <div class="sys-req-grid">
+              <div class="sys-req-item">
+                <span class="sys-req-label">Операционная система:</span>
+                <span class="sys-req-val">Windows 10 / 11 (64-bit), macOS 11+, современные дистрибутивы Linux</span>
+              </div>
+              <div class="sys-req-item">
+                <span class="sys-req-label">Оперативная память (RAM):</span>
+                <span class="sys-req-val">Минимум: 4 ГБ | Рекомендуется: 8 ГБ</span>
+              </div>
+              <div class="sys-req-item">
+                <span class="sys-req-label">Свободное место на диске:</span>
+                <span class="sys-req-val">Около 2 ГБ (для клиента игры, модов и текстур)</span>
+              </div>
+              <div class="sys-req-item">
+                <span class="sys-req-label">Среда Java:</span>
+                <span class="sys-req-val">Java 21 (автоматически скачивается лаунчером при первом запуске в изолированную папку)</span>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2>3. Инструкция по полному удалению с компьютера</h2>
+            <p>
+              Поскольку программа не требует сложной инсталляции, ее полное удаление занимает менее 1 минуты и не оставляет «хвостов» в реестре:
+            </p>
+
+            <h3 style="margin-top: 18px; margin-bottom: 8px; color: #fff;">Для пользователей Windows:</h3>
+            <ol>
+              <li><strong>Закройте лаунчер</strong> и игру Minecraft, если они запущены.</li>
+              <li><strong>Удалите исполняемый файл:</strong> найдите файл <code>ServerCandy.exe</code> (в папке «Загрузки» или на Рабочем столе) и переместите его в Корзину.</li>
+              <li>
+                <strong>Удалите папку с игровыми данными:</strong>
+                <ul style="margin-top: 6px;">
+                  <li>Нажмите комбинацию клавиш <kbd>Win</kbd> + <kbd>R</kbd> на клавиатуре.</li>
+                  <li>В открывшемся окне «Выполнить» введите: <code>%APPDATA%</code> и нажмите <kbd>Enter</kbd>.</li>
+                  <li>В открывшейся папке <code>AppData\Roaming</code> найдите папку с именем <code>.servercandy</code>.</li>
+                  <li>Нажмите правой кнопкой мыши на <code>.servercandy</code> и выберите <strong>«Удалить»</strong> (или комбинацию <kbd>Shift</kbd> + <kbd>Delete</kbd> для безвозвратного удаления).</li>
+                </ul>
+              </li>
+              <li>Очистите Корзину. Программа и все загруженные ею игровые ресурсы полностью удалены с вашего ПК.</li>
+            </ol>
+
+            <h3 style="margin-top: 24px; margin-bottom: 8px; color: #fff;">Для пользователей macOS и Linux:</h3>
+            <ol>
+              <li>Закройте приложение.</li>
+              <li>Удалите загруженный файл <code>ServerCandy.jar</code>.</li>
+              <li>
+                Откройте «Терминал» и выполните команду удаления изолированного каталога игры:
+                <pre style="background: rgba(0,0,0,0.4); padding: 10px 14px; border-radius: 6px; margin: 8px 0; border: 1px solid var(--border-subtle); color: #38bdf8;">rm -rf ~/.servercandy</pre>
+              </li>
+              <li>Нажмите Enter. Все компоненты клиента полностью стерты.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>4. Обратная связь и техническая помощь</h2>
+            <p>
+              Если у вас возникли сложности при установке, запуске или удалении лаунчера, наша техническая поддержка готова помочь:
+            </p>
+            <ul>
+              <li>Электронная почта поддержки: <a href="mailto:support@example.com">support@example.com</a></li>
+              <li>Раздел помощи в Discord: <a href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener noreferrer">https://discord.gg/YOUR_INVITE</a></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="legal-footer-nav">
+          <a href="./refund.html" class="btn-sub-action">← Правила возврата</a>
+          <a href="./contacts.html" class="btn-sub-action">Контакты и поддержка →</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="./index.html" class="footer-nav-link">Главная</a>
+        <a href="./privacy.html" class="footer-nav-link">Конфиденциальность</a>
+        <a href="./terms.html" class="footer-nav-link">Условия использования</a>
+        <a href="./refund.html" class="footer-nav-link">Правила возврата</a>
+        <a href="./uninstall.html" class="footer-nav-link active">Удаление лаунчера</a>
+        <a href="./contacts.html" class="footer-nav-link">Контакты</a>
+        <a href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener noreferrer" class="footer-discord-link">
+          <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>Discord</span>
+        </a>
+      </div>
+      <div class="footer-disclaimer">
+        NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.<br />
+        Minecraft является товарным знаком Mojang Synergies AB. ServerCandy — независимый фанатский проект.
+      </div>
+      <div class="footer-copy">ServerCandy &copy; 2026. Все права защищены. Служба поддержки: support@example.com</div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

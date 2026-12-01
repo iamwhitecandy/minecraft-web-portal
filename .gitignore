@@ -1,0 +1,20 @@
+node_modules/
+.env
+*.log
+npm-debug.log*
+
+# Compiled launcher binaries
+public/downloads/*.exe
+public/downloads/*.jar
+
+# User-uploaded textures
+public/skins/*.png
+!public/skins/default.png
+!public/skins/default_slim.png
+!public/skins/icon.png
+public/cloaks/*.png
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

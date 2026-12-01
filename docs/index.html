@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServerCandy — Post-Apocalyptic Survival Server on Fabric 1.21.1 | 3D Skin Cabinet</title>
+
+  <meta name="title" content="ServerCandy — Post-Apocalyptic Survival Server on Fabric 1.21.1" />
+  <meta name="description" content="ServerCandy is an independent post-apocalyptic survival server on Fabric 1.21.1 featuring a detailed ruins and winter map, gear, vehicles, clans, and a WebGL 3D skin cabinet." />
+  <meta name="keywords" content="servercandy, survival game server, fabric 1.21.1, post-apocalyptic survival, dayz survival, 3d skin cabinet" />
+  <meta name="author" content="ServerCandy" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="yandex" content="index, follow" />
+  <link rel="canonical" href="https://your-domain.example.com/" />
+
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=20261113" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./img/icon-192.png?v=20261113" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./img/icon-192.png?v=20261113" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="application-name" content="ServerCandy" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ServerCandy" />
+  <meta property="og:url" content="https://your-domain.example.com/" />
+  <meta property="og:title" content="ServerCandy — Fabric 1.21.1 Survival Server & 3D Skin Cabinet" />
+  <meta property="og:description" content="Independent non-commercial survival project on Fabric 1.21.1. Explore a post-apocalyptic world, customize 3D skins and capes, and play free with friends." />
+  <meta property="og:image" content="https://your-domain.example.com/img/og-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://your-domain.example.com/img/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ServerCandy Fabric 1.21.1 Survival World" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://your-domain.example.com/" />
+  <meta name="twitter:title" content="ServerCandy — Fabric 1.21.1 Survival Server & 3D Skin Cabinet" />
+  <meta name="twitter:description" content="Post-apocalyptic survival world on Fabric 1.21.1 with clans, vehicles, and a built-in WebGL 3D skin cabinet." />
+  <meta name="twitter:image" content="https://your-domain.example.com/img/og-preview.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://your-domain.example.com/#website",
+        "url": "https://your-domain.example.com/",
+        "name": "ServerCandy",
+        "description": "Independent community gaming portal and 3D skin cabinet for ServerCandy on Fabric 1.21.1",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://your-domain.example.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I start playing on ServerCandy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Register an account on the portal and open the How to Play page for step-by-step client installation and connection instructions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is ServerCandy free to play?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, server access, the player cabinet, and 3D skin/cape uploads are completely free (Free-to-Play with no paid subscriptions)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I upload a custom skin or cape?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sign in to the Player Cabinet, upload a 64x64 or 64x32 PNG skin texture, and select Classic or Slim arms. Changes appear immediately in-game."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=20261113" />
+  <script src="./lib/skinview3d.bundle.js"></script>
+</head>
+<body>
+
+  <div class="demo-notice-bar" role="status">
+    <span data-i18n="demoBanner">Interactive Portal Demo — running locally in browser with mocked API</span>
+    <a href="./index.html?demo=cabinet" class="demo-notice-pill" id="demo-quick-cabinet-link">Open 3D Cabinet</a>
+    <div class="demo-lang-toggle" role="group" aria-label="Language switcher">
+      <button type="button" class="demo-lang-btn active" data-lang-switch="en">EN</button>
+      <button type="button" class="demo-lang-btn" data-lang-switch="ru">RU</button>
+    </div>
+  </div>
+
+  <div class="brand-disclaimer-bar">
+    <span data-i18n="brandDisclaimer">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Independent fan project ServerCandy is not affiliated with Mojang Synergies AB or Microsoft.</span>
+  </div>
+
+  <div class="bg-layer" aria-hidden="true">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+  </div>
+
+  <div class="page-container">
+
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="./img/logo.png?v=20261113" alt="ServerCandy Logo" class="logo-img" />
+        </div>
+        <div>
+          <h1 class="brand-name">ServerCandy</h1>
+          <p class="brand-sub" data-i18n="brandSub">Survival &bull; Fabric 1.21.1</p>
+        </div>
+      </div>
+
+      <nav class="nav-actions" id="nav-actions">
+        <a href="#gallery" class="nav-btn" data-i18n="navWorld">Game World</a>
+        <a href="#features" class="nav-btn" data-i18n="navFeatures">Features</a>
+        <a href="./play.html" class="nav-btn nav-btn-highlight" data-i18n="navHowToPlay">How to Play</a>
+
+        <a href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-discord" title="ServerCandy Discord Community" data-i18n-title="navDiscordTitle">
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>Discord</span>
+        </a>
+
+        <div id="guest-nav" class="nav-group">
+          <button class="nav-btn active" id="tab-login-btn" data-i18n="navSignIn">Sign In</button>
+          <button class="nav-btn" id="tab-register-btn" data-i18n="navRegister">Register</button>
+        </div>
+        <div id="user-nav" class="nav-group" style="display:none">
+          <span class="user-badge" id="nav-username">Player</span>
+          <button class="nav-btn nav-btn-danger" id="logout-btn" data-i18n="navSignOut">Sign Out</button>
+        </div>
+      </nav>
+    </header>
+
+    <div class="alert-container" id="alert-container" style="display:none"></div>
+
+    <main class="main-content">
+
+      <section class="card showcase-hero" id="landing-hero">
+        <div class="download-hero-info">
+          <div class="download-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="heroBadge">Fabric 1.21.1 Survival World &bull; Free to Play</span>
+          </div>
+          <h2 class="download-hero-title" data-i18n="heroTitle">ServerCandy Post-Apocalyptic Survival Server</h2>
+          <p class="download-hero-desc" data-i18n="heroDesc">
+            Explore ruined cities and winter wastelands, scavenge gear, drive vehicles, and build clan bases. An independent non-commercial community project with a built-in 3D skin cabinet.
+          </p>
+          <div class="showcase-actions">
+            <button type="button" class="btn-cta-primary" id="hero-register-btn" data-i18n="heroCreateAccount">Create Account</button>
+            <a href="./play.html" class="btn-cta-secondary" data-i18n="heroConnect">Connect to Server &rarr;</a>
+          </div>
+        </div>
+        <div class="showcase-media">
+          <img src="./img/gallery/ruins.jpg" alt="Post-apocalyptic ruins and survivor campfire on ServerCandy" loading="eager" />
+        </div>
+      </section>
+
+      <section class="card auth-card" id="login-card">
+        <h2 class="card-title" data-i18n="loginTitle">Sign In</h2>
+        <p class="card-desc" data-i18n="loginDesc">Sign in to manage your 3D skin, cape, and profile security settings.</p>
+
+        <form id="login-form" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="login-username" class="field-label" data-i18n="labelUsername">Username</label>
+            <div class="input-wrap">
+              <input id="login-username" type="text" class="input" placeholder="Your username" data-i18n-placeholder="phUsername" maxlength="16" required spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="login-password" class="field-label" data-i18n="labelPassword">Password</label>
+            <div class="input-wrap">
+              <input id="login-password" type="password" class="input" placeholder="Password" data-i18n-placeholder="phPassword" required />
+              <button type="button" class="eye-btn" data-target="login-password" aria-label="Show password" data-i18n-aria="ariaShowPassword">
+                <svg class="eye-icon" viewBox="0 0 20 20" fill="none"><path d="M1 10s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+            </div>
+            <div class="field-extra-row">
+              <a href="#" id="link-to-forgot" class="forgot-link" data-i18n="linkForgot">Forgot password?</a>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-login-submit">
+            <span class="btn-label" data-i18n="btnEnterCabinet">Enter Cabinet</span>
+            <span class="btn-spinner" style="display:none"></span>
+          </button>
+          <button type="button" class="btn-demo-quick" id="btn-demo-login" data-i18n="btnDemoLogin">
+            Enter as Demo Player
+          </button>
+        </form>
+        <p class="card-footer-text"><span data-i18n="footerNoAccount">Don't have an account yet?</span> <a href="#" id="link-to-register" data-i18n="footerRegisterLink">Register &rarr;</a></p>
+      </section>
+
+      <section class="card auth-card" id="register-card" style="display:none">
+        <h2 class="card-title" data-i18n="regTitle">Create Account</h2>
+        <p class="card-desc" data-i18n="regDesc">Register an account to access the ServerCandy server and player cabinet.</p>
+
+        <form id="register-form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="reg-username" class="field-label" data-i18n="labelUsername">Username</label>
+            <div class="input-wrap">
+              <input id="reg-username" type="text" class="input" placeholder="YourNickname" maxlength="16" required spellcheck="false" />
+              <span class="input-status" id="username-status"></span>
+            </div>
+            <p class="field-hint" data-i18n="regUsernameHint">3 to 16 characters: Latin letters, digits, and underscore (_).</p>
+          </div>
+
+          <div class="field">
+            <label for="reg-email" class="field-label" data-i18n="labelEmail">Email</label>
+            <div class="input-wrap">
+              <input id="reg-email" type="email" class="input" placeholder="player@example.com" required spellcheck="false" />
+            </div>
+            <p class="field-hint" data-i18n="regEmailHint">Used for account confirmation and password recovery.</p>
+          </div>
+
+          <div class="field">
+            <label for="reg-password" class="field-label" data-i18n="labelPassword">Password</label>
+            <div class="input-wrap">
+              <input id="reg-password" type="password" class="input" placeholder="At least 6 characters" data-i18n-placeholder="phMin6" maxlength="72" required />
+              <button type="button" class="eye-btn" data-target="reg-password" aria-label="Show password" data-i18n-aria="ariaShowPassword">
+                <svg class="eye-icon" viewBox="0 0 20 20" fill="none"><path d="M1 10s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+            </div>
+            <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+          </div>
+
+          <div class="field">
+            <label for="reg-confirm" class="field-label" data-i18n="labelConfirmPassword">Confirm Password</label>
+            <div class="input-wrap">
+              <input id="reg-confirm" type="password" class="input" placeholder="Repeat password" data-i18n-placeholder="phRepeatPassword" maxlength="72" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-register-submit">
+            <span class="btn-label" data-i18n="btnCreateAccount">Create Account</span>
+            <span class="btn-spinner" style="display:none"></span>
+          </button>
+        </form>
+        <p class="card-footer-text"><span data-i18n="footerHasAccount">Already have an account?</span> <a href="#" id="link-to-login" data-i18n="footerSignInLink">Sign in here &rarr;</a></p>
+      </section>
+
+      <section class="card auth-card" id="forgot-card" style="display:none">
+        <h2 class="card-title" data-i18n="forgotTitle">Reset Password</h2>
+        <p class="card-desc" data-i18n="forgotDesc">Enter your username or email address and we will send a password reset link.</p>
+
+        <form id="forgot-form" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="forgot-login" class="field-label" data-i18n="labelUsernameOrEmail">Username or Email</label>
+            <div class="input-wrap">
+              <input id="forgot-login" type="text" class="input" placeholder="YourNickname or player@example.com" data-i18n-placeholder="phUsernameOrEmail" required spellcheck="false" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-forgot-submit">
+            <span class="btn-label" data-i18n="btnSendReset">Send Reset Link</span>
+            <span class="btn-spinner" style="display:none"></span>
+          </button>
+        </form>
+        <p class="card-footer-text"><a href="#" id="link-forgot-to-login" data-i18n="backToSignIn">&larr; Back to Sign In</a></p>
+      </section>
+
+      <section class="card auth-card" id="reset-card" style="display:none">
+        <h2 class="card-title" data-i18n="resetTitle">New Password</h2>
+        <p class="card-desc" data-i18n="resetDesc">Choose a strong new password for your account.</p>
+
+        <form id="reset-form" autocomplete="off" novalidate>
+          <input type="hidden" id="reset-token-input" value="" />
+          <div class="field">
+            <label for="reset-password" class="field-label" data-i18n="labelNewPassword">New Password</label>
+            <div class="input-wrap">
+              <input id="reset-password" type="password" class="input" placeholder="At least 6 characters" data-i18n-placeholder="phMin6" maxlength="72" required />
+              <button type="button" class="eye-btn" data-target="reset-password" aria-label="Show password" data-i18n-aria="ariaShowPassword">
+                <svg class="eye-icon" viewBox="0 0 20 20" fill="none"><path d="M1 10s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reset-confirm" class="field-label" data-i18n="labelConfirmNewPassword">Confirm New Password</label>
+            <div class="input-wrap">
+              <input id="reset-confirm" type="password" class="input" placeholder="Repeat password" data-i18n-placeholder="phRepeatPassword" maxlength="72" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-reset-submit">
+            <span class="btn-label" data-i18n="btnSaveNewPassword">Save New Password</span>
+            <span class="btn-spinner" style="display:none"></span>
+          </button>
+        </form>
+        <p class="card-footer-text"><a href="#" id="link-reset-to-login" data-i18n="backToSignIn">&larr; Back to Sign In</a></p>
+      </section>
+
+      <section class="dashboard" id="dashboard-section" style="display:none">
+        
+        <div class="viewport-panel card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="cabinet-username">Player</h2>
+              <span class="panel-subtitle" id="cabinet-uuid">UUID: loading...</span>
+            </div>
+            <span class="status-chip active" data-i18n="statusReady">Ready to Play</span>
+          </div>
+
+          <div class="canvas-wrapper" id="canvas-container">
+            <canvas id="skin_container"></canvas>
+            <div class="canvas-hint" data-i18n="canvasHint">Drag to rotate &middot; Scroll to zoom</div>
+          </div>
+
+          <div class="viewport-controls">
+            <div class="btn-group">
+              <button class="ctrl-btn active" data-anim="idle" title="Idle stance" data-i18n="animIdle" data-i18n-title="animIdleTitle">Idle</button>
+              <button class="ctrl-btn" data-anim="walk" title="Walking animation" data-i18n="animWalk" data-i18n-title="animWalkTitle">Walk</button>
+              <button class="ctrl-btn" data-anim="run" title="Running animation" data-i18n="animRun" data-i18n-title="animRunTitle">Run</button>
+              <button class="ctrl-btn" data-anim="wave" title="Wave animation" data-i18n="animWave" data-i18n-title="animWaveTitle">Wave</button>
+            </div>
+            <div class="btn-group">
+              <button class="ctrl-btn active" id="btn-rotate-toggle" title="Toggle auto-rotation" data-i18n-title="autoRotateTitle">Auto-rotate: ON</button>
+              <button class="ctrl-btn" id="btn-reset-camera" title="Reset camera view" data-i18n="resetCamera" data-i18n-title="resetCameraTitle">Reset camera</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="management-panel">
+
+          <div class="card subcard download-cabinet-card">
+            <div class="subcard-header">
+              <div>
+                <h3 class="subcard-title" data-i18n="launcherTitle">ServerCandy Launcher Client</h3>
+                <p class="subcard-desc" data-i18n-html="launcherDesc">Launch the client and sign in with your username to join the server. Portable build: <a href="./uninstall.html" style="color: #38bdf8; text-decoration: none;">uninstall guide</a>.</p>
+              </div>
+            </div>
+            <div class="download-cabinet-actions">
+              <a href="./downloads/ServerCandy.exe" class="btn-dl-cabinet btn-dl-cabinet-primary" download="ServerCandy.exe">
+                <span data-i18n="dlWin">Windows (.exe) &bull; 7.6 MB</span>
+              </a>
+              <a href="./downloads/ServerCandy.jar" class="btn-dl-cabinet btn-dl-cabinet-secondary" download="ServerCandy.jar">
+                <span data-i18n="dlJar">Universal (.jar) &bull; 7.5 MB</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card subcard">
+            <h3 class="subcard-title" data-i18n="armModelTitle">Character Arm Model</h3>
+            <p class="subcard-desc" data-i18n="armModelDesc">Choose standard Steve arms (4px) or slim Alex arms (3px).</p>
+            <div class="model-switcher">
+              <button class="model-btn active" id="model-classic-btn" data-model="classic">
+                <span class="model-name" data-i18n="modelClassicName">Classic (Steve)</span>
+                <span class="model-meta" data-i18n="modelClassicMeta">Standard 4px width</span>
+              </button>
+              <button class="model-btn" id="model-slim-btn" data-model="slim">
+                <span class="model-name" data-i18n="modelSlimName">Slim (Alex)</span>
+                <span class="model-meta" data-i18n="modelSlimMeta">Slim 3px arms</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card subcard">
+            <div class="subcard-header">
+              <div>
+                <h3 class="subcard-title" data-i18n="skinTitle">Skin Texture</h3>
+                <p class="subcard-desc" data-i18n="skinDesc">Standard .png texture file (64&times;64 or 64&times;32 px).</p>
+              </div>
+              <button class="btn-sub-action" id="btn-delete-skin" title="Reset to default skin" data-i18n="btnResetSkin" data-i18n-title="btnResetSkinTitle">Reset Skin</button>
+            </div>
+
+            <div class="dropzone" id="skin-dropzone">
+              <input type="file" id="skin-file-input" accept=".png,image/png" style="display:none" />
+              <div class="dropzone-inner">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none"><path d="M7 10V9C7 6.23858 9.23858 4 12 4C14.7614 4 17 6.23858 17 9V10C19.2091 10 21 11.7909 21 14C21 16.2091 19.2091 18 17 18H7C4.79086 18 3 16.2091 3 14C3 11.7909 4.79086 10 7 10Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 11V15M12 11L10 13M12 11L14 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="drop-text" data-i18n-html="skinDropText">
+                  <strong>Click to browse</strong> or drag a skin PNG here
+                </div>
+                <span class="drop-meta" data-i18n="skinDropMeta">PNG up to 2 MB (64&times;64 px)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card subcard">
+            <div class="subcard-header">
+              <div>
+                <h3 class="subcard-title" data-i18n="capeTitle">Character Cape</h3>
+                <p class="subcard-desc" data-i18n="capeDesc">Optional cape texture (.png, 64&times;32 px).</p>
+              </div>
+              <button class="btn-sub-action" id="btn-delete-cape" title="Remove cape" data-i18n="btnRemoveCape" data-i18n-title="btnRemoveCapeTitle">Remove Cape</button>
+            </div>
+
+            <div class="dropzone" id="cape-dropzone">
+              <input type="file" id="cape-file-input" accept=".png,image/png" style="display:none" />
+              <div class="dropzone-inner">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none"><path d="M4 4L12 8L20 4V16L12 20L4 16V4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8V20" stroke="currentColor" stroke-width="1.5"/></svg>
+                <div class="drop-text" data-i18n-html="capeDropText">
+                  <strong>Click to browse</strong> or drag a cape PNG here
+                </div>
+                <span class="drop-meta" data-i18n="capeDropMeta">PNG up to 2 MB (64&times;32 px)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card subcard" id="security-card">
+            <div class="subcard-header">
+              <div>
+                <h3 class="subcard-title" data-i18n="secTitle">Security &amp; Email</h3>
+                <p class="subcard-desc" data-i18n="secDesc">Link your email address, verify ownership, and change your account password.</p>
+              </div>
+            </div>
+
+            <div class="email-status-box" id="email-status-box">
+              <div class="email-badge-row">
+                <span class="email-badge" id="email-badge">Loading...</span>
+                <span class="email-address-text" id="email-display-text"></span>
+              </div>
+              <p class="email-hint" id="email-hint-text"></p>
+            </div>
+
+            <form id="bind-email-form" class="subform" style="margin-top: 14px;">
+              <div class="field">
+                <label for="profile-email-input" class="field-label" id="profile-email-label" data-i18n="labelLinkEmail">Link Email</label>
+                <div class="input-inline-wrap">
+                  <input id="profile-email-input" type="email" class="input" placeholder="player@example.com" required spellcheck="false" />
+                  <button type="submit" class="btn-inline-action" id="btn-bind-email-submit">
+                    <span class="btn-label" data-i18n="btnSave">Save</span>
+                    <span class="btn-spinner" style="display:none"></span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div id="resend-email-row" style="display:none; margin-top: 10px;">
+              <button type="button" class="btn-sub-action" id="btn-resend-verification" data-i18n="btnResendVerify">Resend verification email</button>
+            </div>
+
+            <hr class="card-divider" />
+
+            <h4 class="subform-title" data-i18n="changePwTitle">Change Password</h4>
+            <form id="change-password-form" class="subform">
+              <div class="field">
+                <label for="cp-old" class="field-label" data-i18n="labelCurPw">Current Password</label>
+                <div class="input-wrap">
+                  <input id="cp-old" type="password" class="input" placeholder="Current password" data-i18n-placeholder="phCurPw" required />
+                </div>
+              </div>
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="cp-new" class="field-label" data-i18n="labelNewPassword">New Password</label>
+                  <div class="input-wrap">
+                    <input id="cp-new" type="password" class="input" placeholder="At least 6 characters" data-i18n-placeholder="phMin6" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cp-confirm" class="field-label" data-i18n="labelConfirmNewPassword">Confirm New Password</label>
+                  <div class="input-wrap">
+                    <input id="cp-confirm" type="password" class="input" placeholder="Repeat" data-i18n-placeholder="phRepeatShort" required />
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn-sub-action btn-highlight" id="btn-change-password-submit">
+                <span class="btn-label" data-i18n="btnUpdatePassword">Update Password</span>
+                <span class="btn-spinner" style="display:none"></span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="card seo-section" id="gallery">
+        <div class="seo-header">
+          <div class="seo-badge" data-i18n="galleryBadge">World Atmosphere</div>
+          <h2 class="seo-title" data-i18n="galleryTitle">Locations &amp; Survival on ServerCandy</h2>
+          <p class="seo-subtitle" data-i18n="gallerySubtitle">
+            A detailed post-apocalyptic map featuring abandoned city blocks, industrial facilities, frozen forests, and high-value loot zones.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="./img/gallery/city.jpg" alt="Abandoned city blocks and industrial zone on ServerCandy" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-caption-title" data-i18n="gal1Title">Abandoned Cities &amp; Industrial Zones</h3>
+              <p class="gallery-caption-text" data-i18n="gal1Text">Multi-story ruins, highways lined with wrecked vehicles, and industrial halls packed with rare gear.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="./img/gallery/winter.jpg" alt="Winter biome and campfire shelter in ServerCandy" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-caption-title" data-i18n="gal2Title">Harsh Winter &amp; Campfire Shelters</h3>
+              <p class="gallery-caption-text" data-i18n="gal2Text">Snow-covered forests, residential blocks, and campfire outposts to survive the freezing night.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="./img/gallery/outpost.jpg" alt="Lookout point overlooking an industrial sector" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-caption-title" data-i18n="gal3Title">Reconnaissance &amp; Supply Runs</h3>
+              <p class="gallery-caption-text" data-i18n="gal3Text">High-rise rooftops, tool crates, and strategic traversal routes linking map sectors.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="./img/gallery/ruins.jpg" alt="Survivor camp atmosphere on ServerCandy" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-caption-title" data-i18n="gal4Title">Community &amp; Team Play</h3>
+              <p class="gallery-caption-text" data-i18n="gal4Text">Form squads, fortify shelters, and share supplies with your allies.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card seo-section" id="features">
+        <div class="seo-header">
+          <div class="seo-badge" data-i18n="featBadge">Project Highlights</div>
+          <h2 class="seo-title" data-i18n="featTitle">Why Players Choose ServerCandy</h2>
+          <p class="seo-subtitle" data-i18n="featSubtitle">
+            ServerCandy is an independent post-apocalyptic world built on Fabric 1.21.1 with a balanced economy, deep survival mechanics, and a welcoming community.
+          </p>
+        </div>
+
+        <div class="seo-grid">
+          <div class="seo-feature-card">
+            <div class="seo-feature-icon">⚡</div>
+            <h3 class="seo-feature-title" data-i18n="feat1Title">Fabric 1.21.1 &amp; High FPS</h3>
+            <p class="seo-feature-text" data-i18n="feat1Text">
+              An optimized modern modpack delivering steady framerates, fast chunk loading, and smooth animations even on modest hardware.
+            </p>
+          </div>
+
+          <div class="seo-feature-card">
+            <div class="seo-feature-icon">🎯</div>
+            <h3 class="seo-feature-title" data-i18n="feat2Title">DayZ Atmosphere &amp; Arsenal</h3>
+            <p class="seo-feature-text" data-i18n="feat2Text">
+              A wide range of gear, weapon attachments, armor, medical supplies, and high-risk map sectors with rare survival loot.
+            </p>
+          </div>
+
+          <div class="seo-feature-card">
+            <div class="seo-feature-icon">🚙</div>
+            <h3 class="seo-feature-title" data-i18n="feat3Title">Drivable Vehicles &amp; Transport</h3>
+            <p class="seo-feature-text" data-i18n="feat3Text">
+              Working vehicles for fast cross-map travel, supply transport, and coordinated squad expeditions.
+            </p>
+          </div>
+
+          <div class="seo-feature-card">
+            <div class="seo-feature-icon">🛡️</div>
+            <h3 class="seo-feature-title" data-i18n="feat4Title">Ready-to-Play Modpack</h3>
+            <p class="seo-feature-text" data-i18n="feat4Text">
+              No manual mod archives or dependency troubleshooting — the community client automatically provisions the exact game environment.
+            </p>
+          </div>
+
+          <div class="seo-feature-card">
+            <div class="seo-feature-icon">👕</div>
+            <h3 class="seo-feature-title" data-i18n="feat5Title">Free 3D Skins &amp; Capes</h3>
+            <p class="seo-feature-text" data-i18n="feat5Text">
+              A web-based Player Cabinet with real-time WebGL 3D preview, Classic and Slim arm models, and custom cape uploads.
+            </p>
+          </div>
+
+          <div class="seo-feature-card">
+            <div class="seo-feature-icon">🤝</div>
+            <h3 class="seo-feature-title" data-i18n="feat6Title">Clans, Bases &amp; Economy</h3>
+            <p class="seo-feature-text" data-i18n="feat6Text">
+              Team up with fellow survivors, fortify bases, trade resources, and explore hazardous zones together.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card seo-section" id="faq">
+        <div class="seo-header">
+          <div class="seo-badge" data-i18n="faqBadge">Knowledge Base</div>
+          <h2 class="seo-title" data-i18n="faqTitle">Frequently Asked Questions (FAQ)</h2>
+          <p class="seo-subtitle" data-i18n="faqSubtitle">
+            Everything you need to know for a smooth start on ServerCandy.
+          </p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h4 class="faq-question"><span class="faq-q-mark">Q:</span> <span data-i18n="faq1Q">How do I start playing on ServerCandy?</span></h4>
+            <p class="faq-answer" data-i18n-html="faq1A">
+              Register an account on this portal and visit the <a href="./play.html" style="color: #38bdf8;">How to Play</a> section for system requirements, security notes, and step-by-step connection instructions.
+            </p>
+          </div>
+
+          <div class="faq-card">
+            <h4 class="faq-question"><span class="faq-q-mark">Q:</span> <span data-i18n="faq2Q">Is ServerCandy free to play?</span></h4>
+            <p class="faq-answer" data-i18n="faq2A">
+              Yes. Core gameplay, portal registration, and custom skin and cape uploads are completely free (Free-to-Play with no paid subscriptions).
+            </p>
+          </div>
+
+          <div class="faq-card">
+            <h4 class="faq-question"><span class="faq-q-mark">Q:</span> <span data-i18n="faq3Q">How do I upload a custom skin or cape?</span></h4>
+            <p class="faq-answer" data-i18n="faq3A">
+              Sign in to your account, open the Player Cabinet, select a PNG skin file from your device, and upload it. Changes appear immediately in the 3D viewer and in-game.
+            </p>
+          </div>
+
+          <div class="faq-card">
+            <h4 class="faq-question"><span class="faq-q-mark">Q:</span> <span data-i18n="faq4Q">Where can I ask questions or report issues?</span></h4>
+            <p class="faq-answer" data-i18n-html="faq4A">
+              Email support at <a href="mailto:support@example.com" style="color: #38bdf8;">support@example.com</a> or open a ticket in our <a href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener noreferrer" style="color: #38bdf8;">Discord community</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="./index.html" class="footer-nav-link active" data-i18n="footHome">Home</a>
+        <a href="./play.html" class="footer-nav-link" data-i18n="navHowToPlay">How to Play</a>
+        <a href="./privacy.html" class="footer-nav-link" data-i18n="footPrivacy">Privacy Policy</a>
+        <a href="./terms.html" class="footer-nav-link" data-i18n="footTerms">Terms of Use</a>
+        <a href="./refund.html" class="footer-nav-link" data-i18n="footRefund">Refund Policy</a>
+        <a href="./uninstall.html" class="footer-nav-link" data-i18n="footUninstall">Uninstall Guide</a>
+        <a href="./contacts.html" class="footer-nav-link" data-i18n="footContacts">Contacts &amp; Support</a>
+        <a href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener noreferrer" class="footer-discord-link">
+          <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>Discord</span>
+        </a>
+      </div>
+      <div class="footer-disclaimer" data-i18n-html="footerDisclaimer">
+        NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.<br />
+        Minecraft is a trademark of Mojang Synergies AB. Independent fan project ServerCandy is not affiliated with Mojang or Microsoft.
+      </div>
+      <div class="footer-copy" data-i18n="footerCopy">ServerCandy &copy; 2026. Support: support@example.com</div>
+    </footer>
+
+  </div>
+
+  <script src="./demo-mock.js"></script>
+  <script src="./app.js?v=20261113"></script>
+</body>
+</html>

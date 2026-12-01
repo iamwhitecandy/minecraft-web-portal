@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /play
+Allow: /contacts
+Allow: /privacy
+Allow: /terms
+Allow: /refund
+Allow: /uninstall
+Allow: /downloads/
+Disallow: /api/
+Disallow: /cloaks/
+
+Sitemap: https://your-domain.example.com/sitemap.xml
+Host: your-domain.example.com
